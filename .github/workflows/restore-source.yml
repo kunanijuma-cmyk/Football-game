@@ -14,7 +14,10 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: Extract original source folders
         run: |
-          test -f football-game-source-restoration.zip
+          if [ ! -f football-game-source-restoration.zip ]; then
+            echo "No source archive to extract."
+            exit 0
+          fi
           unzip -o football-game-source-restoration.zip -d .
           rm football-game-source-restoration.zip
       - name: Commit restored folders
