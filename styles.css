@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #07090e;
+  --color-surface: #141b24;
+  --color-surface-2: #1c2633;
+  --color-fg: #f4efe4;
+  --color-muted: #8e9aaa;
+  --color-primary: #f0b429;
+  --color-accent: #8fd4d6;
+  --color-line: #2a3544;
+  --font-sans: "Figtree", "Segoe UI", sans-serif;
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    background: var(--color-bg);
+    color: var(--color-fg);
+  }
+
+  body {
+    margin: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  #root {
+    height: 100%;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
